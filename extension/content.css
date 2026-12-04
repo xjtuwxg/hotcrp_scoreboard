@@ -1,0 +1,37 @@
+/* Styles for the cells and summary injected by content.js. */
+
+#hcp-summary {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 0.75em;
+  padding: 0.5em 0.75em;
+  border: 1px solid #d5dde5;
+  border-radius: 4px;
+  background: #f7f9fb;
+  line-height: 1.9;
+}
+
+.hcp-th { white-space: nowrap; }
+td.hcp-mine { line-height: 1.7; }
+.hcp-wrap { max-width: 17em; }
+td.hcp-rate { white-space: nowrap; }
+
+.hcp-chip,
+a.hcp-chip {
+  display: inline-block;
+  margin: 0 0.3em 0 0;
+  padding: 0 0.45em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.hcp-acc, a.hcp-acc { background: #d9f2df; color: #14632b; }
+.hcp-rej, a.hcp-rej { background: #fbe0de; color: #96231c; }
+.hcp-pend, a.hcp-pend { background: #fdf0cc; color: #7a5600; }
+.hcp-other, a.hcp-other { background: #e6e8eb; color: #50575e; }
+a.hcp-chip:hover { filter: brightness(0.95); }
+
+.hcp-muted, a.hcp-muted { color: #7b8794; }
+a.hcp-refresh { margin-left: 0.5em; font-size: 0.9em; }
