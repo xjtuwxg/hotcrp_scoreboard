@@ -64,5 +64,16 @@ This writes `dist/scoreboard-for-hotcrp-<version>.zip`. Upload it in the
 [Developer Dashboard](https://chrome.google.com/webstore/devconsole) and fill
 in the forms from [`store/listing.md`](store/listing.md). The privacy policy
 is [`PRIVACY.md`](PRIVACY.md). Icons are regenerated with
-`python3 tools/make_icons.py` (needs Pillow). Bump `version` in
+`python3 tools/make_icons.py` (needs Pillow). The store screenshot is rendered
+from demo data with `sh tools/screenshot.sh` (needs Google Chrome). Bump `version` in
 `extension/manifest.json` before every upload.
+
+## Icon and third-party artwork
+
+The icon is the HotCRP logo with a green check badge. The logo comes from the
+[HotCRP repository](https://github.com/kohler/hotcrp) under its license; see
+[`tools/assets/NOTICE.md`](tools/assets/NOTICE.md). That license asks for the
+copyright holder's permission before its names and trademarks are used in
+publicity, so get permission before publishing with this icon.
+`python3 tools/make_icons.py paper` switches to an original icon that uses no
+third-party artwork.

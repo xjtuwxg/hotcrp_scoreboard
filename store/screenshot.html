@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  Demo page for the Chrome Web Store screenshot.
+
+  It imitates the layout of the hotcrp.com conference list with entirely
+  made-up conferences, papers and numbers, then runs the real content script
+  (../extension/content.js + content.css) against it through a small stand-in
+  for the extension APIs. Nothing here is real data.
+
+  Render it with tools/screenshot.sh.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scoreboard for HotCRP - demo</title>
+<link rel="stylesheet" href="../extension/content.css">
+<style>
+  body {
+    margin: 0;
+    background: #dde3e8;
+    color: #111;
+    font: 15px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 14px 40px;
+    background: #fff;
+    border-bottom: 1px solid #c3ccd4;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  header span { color: #7b8794; font-size: 13px; font-weight: 400; margin-left: 12px; }
+  main { padding: 22px 40px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  table.pltable { border-collapse: collapse; }
+  th.pl { text-align: left; font-size: 13px; padding: 4px 22px 4px 8px; white-space: nowrap; }
+  td.pl { padding: 6px 22px 6px 8px; white-space: nowrap; vertical-align: top; }
+  td.hcp-mine { white-space: normal; }
+  tbody tr:nth-child(odd) { background: #fff; }
+  tbody tr:nth-child(even) { background: #f1f6fa; }
+  td.plc { text-align: center; }
+  a { color: #1a4fa0; }
+</style>
+</head>
+<body>
+<header>Conference submissions<span>demo data &mdash; fictional conferences and papers</span></header>
+<main>
+  <h2>Your conferences</h2>
+  <div id="yourlist"><table class="pltable">
+    <thead class="pltable"><tr>
+      <th class="pl">Name</th><th class="pl">Author?</th><th class="pl">Reviewer?</th><th class="pl">Subs due</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</main>
+<script>
+// [site, name, author?, reviewer role, deadline, papers "status:pid ...", accepted, submitted]
+const DEMO = [
+  ["syscon27",    "SysCon '27",               1, "",   "2026-12-10", "draft:412", 0, 0],
+  ["netsym27",    "NetSym 2027",              1, "",   "2026-11-20", "submitted:288 submitted:301", 0, 0],
+  ["plforum27",   "PL Forum 2027",            1, "PC", "2026-10-16", "submitted:97", 0, 0],
+  ["storagedays26","Storage Days '26 Fall",   1, "",   "2026-09-18", "accept:153 reject:160", 71, 402],
+  ["secsymp26",   "SecSymp '26 Cycle 2",      1, "",   "2026-08-26", "reject:1184", 268, 1720],
+  ["cloudws26",   "Cloud Workshop 2026",      0, "PC", "2026-07-17", "", 19, 54],
+  ["syscon26",    "SysCon '26",               1, "",   "2026-06-11", "accept:233", 64, 381],
+  ["kernelconf26","KernelConf 2026",          1, "",   "2026-04-04", "reject:58 withdrawn:61", 0, 0],
+  ["netsym26",    "NetSym 2026",              1, "",   "2026-02-25", "accept:140 reject:171 reject:176", 88, 509],
+  ["secsymp26a",  "SecSymp '26 Cycle 1",      1, "",   "2026-01-22", "desk_reject:907", 241, 1563],
+  ["plforum26",   "PL Forum 2026",            1, "",   "2025-11-14", "reject:318", 89, 351],
+  ["storagedays25","Storage Days '25",        1, "",   "2025-09-12", "accept:77", 58, 334],
+  ["eduws25",     "Systems Education WS '25", 0, "Chair", "2025-07-30", "", 12, 31],
+  ["syscon25",    "SysCon '25",               1, "",   "2025-06-05", "reject:205 reject:219", 61, 369],
+];
+
+const byHost = {};
+const tbody = document.getElementById("rows");
+for (const [site, name, author, role, due, papers, acc, sub] of DEMO) {
+  const host = `${site}.hotcrp.com`;
+  byHost[host] = {
+    host, signedIn: true, fetchedAt: Date.now(),
+    papers: papers ? papers.split(" ").map((p) => {
+      const [status, pid] = p.split(":");
+      return { pid: Number(pid), title: "Demo paper", status, decision: null };
+    }) : [],
+    conf: sub ? { accepted: acc, submitted: sub } : null,
+  };
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td class="pl"><a href="https://${host}">${name}</a></td>`
+    + `<td class="pl plc">${author ? "✔︎" : ""}</td><td class="pl">${role}</td><td class="pl">${due}</td>`;
+  tbody.append(tr);
+}
+
+// Stand-in for the extension APIs that content.js uses.
+window.chrome = {
+  runtime: { sendMessage: async (msg) => ({ ok: true, result: byHost[msg.host] }) },
+  storage: {
+    local: { get: async () => ({}) },
+    onChanged: { addListener() {} },
+  },
+};
+</script>
+<script src="../extension/content.js"></script>
+</body>
+</html>

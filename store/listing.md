@@ -48,9 +48,16 @@ Copy these into the Developer Dashboard. Limits are noted where they apply.
 
 **Store icon**: `extension/icons/icon128.png`
 
-**Screenshots**: at least one, 1280x800 or 640x400. Take it of the hotcrp.com
-list with the extension on. The page shows your real submission history, so
-blur titles and conference names you would rather not publish.
+The icon is derived from the HotCRP logo. HotCRP's license requires permission
+to use its names and trademarks in publicity, and the store rejects listings
+that appear to impersonate another product, so obtain the author's permission
+before submitting with it (see `tools/assets/NOTICE.md`). Without permission,
+run `python3 tools/make_icons.py paper` and rebuild the zip.
+
+**Screenshots**: upload `store/screenshot-1280x800.png`. It is rendered by
+`tools/screenshot.sh` from `store/screenshot.html`, a demo page with
+fictional conferences and papers that runs the real content script, so it
+shows the extension's actual output without exposing anyone's submissions.
 
 ## Privacy tab
 
